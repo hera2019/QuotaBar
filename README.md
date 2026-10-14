@@ -79,7 +79,7 @@ Requires Xcode (or the Swift toolchain) on macOS 14+.
 ./build.sh
 ```
 
-This produces `build/QuotaBar.app` (universal) and `build/QuotaBar.zip`.
+This produces `build/QuotaBar.app` (universal) and `build/QuotaBar.zip`. If QuotaBar is already in `/Applications`, that copy is updated too (and restarted if it was running).
 
 ---
 
@@ -146,7 +146,7 @@ This produces `build/QuotaBar.app` (universal) and `build/QuotaBar.zip`.
 
 ### 自己编译
 
-需要 macOS 14 以上，并安装 Xcode（或 Swift 工具链）。执行 `./build.sh`，会生成 `build/QuotaBar.app` 和 `build/QuotaBar.zip`。
+需要 macOS 14 以上，并安装 Xcode（或 Swift 工具链）。执行 `./build.sh`，会生成 `build/QuotaBar.app` 和 `build/QuotaBar.zip`。如果"应用程序"里已经有 QuotaBar，也会一并更新（正在运行的话会自动重新打开）。
 
 ## License
 

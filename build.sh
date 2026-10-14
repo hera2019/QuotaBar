@@ -18,3 +18,14 @@ codesign --force --sign - "$APP"
 # Zip without resource forks / extended attributes (no ._ files for other Macs).
 ditto -c -k --norsrc --noextattr --noacl --keepParent "$APP" build/QuotaBar.zip
 echo "Done: $APP"
+
+# If QuotaBar is installed in /Applications, update that copy too and restart it if it was running.
+INSTALLED=/Applications/QuotaBar.app
+if [ -d "$INSTALLED" ]; then
+    RUNNING=0
+    if pgrep -x QuotaBar >/dev/null; then RUNNING=1; pkill -x QuotaBar; sleep 1; fi
+    rm -rf "$INSTALLED"
+    ditto "$APP" "$INSTALLED"
+    if [ "$RUNNING" = 1 ]; then open "$INSTALLED"; fi
+    echo "Updated: $INSTALLED"
+fi
