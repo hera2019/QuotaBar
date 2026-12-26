@@ -1,7 +1,7 @@
 import AppKit
 
 /// One quota window: percent used plus when it resets.
-struct LimitWindow {
+struct LimitWindow: Equatable {
     var usedPercent: Double
     var resetsAt: Date?
 
@@ -40,7 +40,7 @@ enum PercentageMode: String, CaseIterable {
 }
 
 /// Everything needed to draw one ring.
-struct RingInfo {
+struct RingInfo: Equatable {
     let provider: String   // "GPT" / "Claude"
     let span: Span
     let tint: NSColor

@@ -8,6 +8,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     private var statusItem: NSStatusItem?
     private var appearanceObservation: NSKeyValueObservation?
+    /// What the current menu bar image shows, so it is only replaced when something changed.
+    private var drawnRings: [RingInfo] = []
+    private var drawnAppearance: NSAppearance.Name?
     private var panel: NSPanel?
     private var usageView: UsageView?
     private let menu = NSMenu()
@@ -124,9 +127,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
                 item.menu = menu
                 appearanceObservation = item.button?.observe(\.effectiveAppearance) { [weak self] _, _ in
+                    // Goes through updateStatusImage's check: AppKit also switches the appearance for a
+                    // moment while it copies the item to other menu bars, and redrawing then never ends.
                     DispatchQueue.main.async { self?.redraw() }
                 }
                 statusItem = item
+                drawnAppearance = nil
             }
         case .strip, .card:
             if let item = statusItem {
@@ -142,6 +148,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private func updateStatusImage(_ rings: [RingInfo]) {
         guard let button = statusItem?.button else { return }
         let appearance = button.effectiveAppearance
+        guard rings != drawnRings || appearance.name != drawnAppearance else { return }
+        drawnRings = rings
+        drawnAppearance = appearance.name
         let image = NSImage(size: Layout.size(for: .menuBar), flipped: false) { rect in
             appearance.performAsCurrentDrawingAppearance {
                 Layout.draw(.menuBar, rings: rings, in: rect)
